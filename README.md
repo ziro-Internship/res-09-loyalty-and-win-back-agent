@@ -59,3 +59,8 @@ Live demo: <link> · Demo video: <link>
 ## Rules
 - Never commit `.env`, API keys or real people's data.
 - Risky actions (messages, payments) wait for a human "yes".
+
+## Initial Setup
+
+- Reviewed the project documentation.
+- Started Python environment preparation.
