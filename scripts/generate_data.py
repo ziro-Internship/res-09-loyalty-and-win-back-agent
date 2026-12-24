@@ -1,40 +1,112 @@
-"""Day 4: make synthetic (fake) data for your agent. Never use real people's data.
-
-Run: python scripts/generate_data.py --rows 200
-Change FIELDS to match your DATA_SCHEMA.md. Use an LLM for longer text (notes, messages) if you need it.
-"""
-import argparse
-import json
+import os
 import random
-from pathlib import Path
-
+import pandas as pd
 from faker import Faker
 
-CITIES = ["Hyderabad", "Bengaluru", "Chennai", "Pune", "Mumbai", "Delhi", "Vijayawada", "Visakhapatnam", "Kochi", "Jaipur"]
+fake = Faker("en_IN")
+random.seed(42)
+Faker.seed(42)
 
+# Create data folder
+os.makedirs("data", exist_ok=True)
 
-def make_rows(n: int, seed: int = 42) -> list[dict]:
-    fake = Faker("en_IN")
-    Faker.seed(seed)
-    random.seed(seed)
-    return [
-        {
-            "id": f"R{i:04d}",
-            "name": fake.name(),
-            "city": random.choice(CITIES),
-            "amount_inr": random.randrange(500, 50_000, 50),
-            "status": random.choice(["new", "active", "pending", "closed"]),
-            "created_on": fake.date_between(start_date="-180d", end_date="today").isoformat(),
-        }
-        for i in range(1, n + 1)
-    ]
+# Indian names and cities
+cities = [
+    "Hyderabad", "Bengaluru", "Chennai",
+    "Mumbai", "Pune", "Vijayawada",
+    "Visakhapatnam", "Delhi"
+]
 
+membership_tiers = ["Silver", "Gold", "Platinum"]
+customer_status = ["Active", "Inactive"]
 
-if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--rows", type=int, default=50)
-    ap.add_argument("--seed", type=int, default=42)
-    args = ap.parse_args()
-    out = Path(__file__).resolve().parents[1] / "data" / "sample.json"
-    out.write_text(json.dumps(make_rows(args.rows, args.seed), ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Wrote {args.rows} rows to {out}")
+# Generate customers
+customers = []
+
+for i in range(1, 201):
+    customers.append({
+        "customer_id": i,
+        "customer_name": fake.name(),
+        "email": fake.email(),
+        "phone": fake.phone_number(),
+        "city": random.choice(cities),
+        "registration_date": fake.date_between(
+            start_date="-2y", end_date="today"
+        ).isoformat(),
+        "status": random.choice(customer_status)
+    })
+
+customers_df = pd.DataFrame(customers)
+
+# Generate loyalty accounts
+loyalty_accounts = []
+
+for i in range(1, 201):
+    total_points = random.randint(100, 2000)
+    available_points = random.randint(0, total_points)
+
+    loyalty_accounts.append({
+        "account_id": i,
+        "customer_id": i,
+        "total_points": total_points,
+        "available_points": available_points,
+        "membership_tier": random.choice(membership_tiers)
+    })
+
+loyalty_df = pd.DataFrame(loyalty_accounts)
+
+# Generate transactions
+transactions = []
+
+for i in range(1, 501):
+    customer_id = random.randint(1, 200)
+    amount = round(random.uniform(150, 2500), 2)
+
+    transactions.append({
+        "transaction_id": i,
+        "customer_id": customer_id,
+        "transaction_date": fake.date_between(
+            start_date="-1y", end_date="today"
+        ).isoformat(),
+        "amount_inr": amount,
+        "points_earned": int(amount // 10),
+        "payment_status": "Completed"
+    })
+
+transactions_df = pd.DataFrame(transactions)
+
+# Generate rewards
+rewards = [
+    {
+        "reward_id": 1,
+        "reward_name": "10% Discount",
+        "points_required": 100,
+        "reward_type": "Discount"
+    },
+    {
+        "reward_id": 2,
+        "reward_name": "Free Dessert",
+        "points_required": 150,
+        "reward_type": "Free Item"
+    },
+    {
+        "reward_id": 3,
+        "reward_name": "20% Discount",
+        "points_required": 250,
+        "reward_type": "Discount"
+    }
+]
+
+rewards_df = pd.DataFrame(rewards)
+
+# Save CSV files
+customers_df.to_csv("data/customers.csv", index=False)
+loyalty_df.to_csv("data/loyalty_accounts.csv", index=False)
+transactions_df.to_csv("data/transactions.csv", index=False)
+rewards_df.to_csv("data/rewards.csv", index=False)
+
+print("Synthetic data generated successfully!")
+print("Customers:", len(customers_df))
+print("Loyalty accounts:", len(loyalty_df))
+print("Transactions:", len(transactions_df))
+print("Rewards:", len(rewards_df))
