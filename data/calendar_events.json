@@ -1,0 +1,16 @@
+[
+  {
+    "event_id": 1,
+    "customer_id": 101,
+    "event_name": "Winter Win-back Follow-up",
+    "event_date": "2026-12-28",
+    "status": "Scheduled"
+  },
+  {
+    "event_id": 2,
+    "customer_id": 102,
+    "event_name": "Loyalty Offer Follow-up",
+    "event_date": "2026-12-29",
+    "status": "Scheduled"
+  }
+]
