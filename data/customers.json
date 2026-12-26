@@ -1,0 +1,42 @@
+[
+  {
+    "customer_id": 101,
+    "customer_name": "Ananya Reddy",
+    "email": "ananya@example.com",
+    "phone": "9876543210",
+    "city": "Hyderabad",
+    "registration_date": "2026-01-10",
+    "customer_status": "Active",
+    "opt_in_status": true
+  },
+  {
+    "customer_id": 102,
+    "customer_name": "Rahul Sharma",
+    "email": "rahul@example.com",
+    "phone": "9876543211",
+    "city": "Vijayawada",
+    "registration_date": "2026-02-15",
+    "customer_status": "Active",
+    "opt_in_status": true
+  },
+  {
+    "customer_id": 103,
+    "customer_name": "Priya Kumar",
+    "email": "priya@example.com",
+    "phone": "9876543212",
+    "city": "Hyderabad",
+    "registration_date": "2026-03-20",
+    "customer_status": "Inactive",
+    "opt_in_status": false
+  },
+  {
+    "customer_id": 104,
+    "customer_name": "Ananya Rao",
+    "email": "ananya.rao@example.com",
+    "phone": "9876543213",
+    "city": "Bengaluru",
+    "registration_date": "2026-04-12",
+    "customer_status": "Active",
+    "opt_in_status": true
+  }
+]
